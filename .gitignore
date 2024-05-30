@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 data/open_bandit_dataset
 data/*.zip
+.pytest_cache/
