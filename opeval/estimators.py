@@ -7,9 +7,10 @@ def naive(r):
 
 def ips(w, r):
     w, r = np.asarray(w, float), np.asarray(r, float)
-    # only rows where the target could have picked the logged action
-    keep = w > 0
-    return np.mean(w[keep] * r[keep])
+    # average over ALL logged rows. dropping w = 0 rows (what I did before)
+    # changes the denominator and breaks unbiasedness: zero-weight rows are
+    # rounds where the target would have done something else, they count as 0
+    return np.mean(w * r)
 
 
 def snips(w, r):
