@@ -5,11 +5,15 @@ clipped IPS at several exploration levels.
 
 Clipping: the cap M for each exploration level is chosen on DEVELOPMENT
 simulations (seeds 0..199) by RMSE, then everything is reported on fresh TEST
-simulations (seeds 100000..100999). Writes results/sim_*.csv.
+simulations (seeds 100000..100999). Writes results/sim_*.csv and results/sim_*.png.
 """
 import math
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -75,6 +79,27 @@ def main():
     dev_df.to_csv(OUT / "sim_clipping_dev.csv", index=False, float_format="%.5f")
     test_df.to_csv(OUT / "sim_test.csv", index=False, float_format="%.5f")
     print(test_df[["eps", "estimator", "bias", "sd", "rmse", "coverage", "mean_ess", "chosen_cap"]].to_string(index=False))
+
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+    for est in ["ips", "snips", "ips_clip"]:
+        sub = test_df[test_df["estimator"] == est]
+        ax[0].plot(sub["mean_ess"], sub["rmse"], marker="o", label=est)
+    ax[0].set_xscale("log")
+    ax[0].set_xlabel(f"mean effective sample size (of {N_ROUNDS})")
+    ax[0].set_ylabel("RMSE (test simulations)")
+    ax[0].legend()
+    ax[0].grid(alpha=0.3)
+    for eps in EPS:
+        sub = dev_df[dev_df["eps"] == eps]
+        x = [1e4 if math.isinf(c) else c for c in sub["cap"]]
+        ax[1].plot(x, sub["rmse"], marker=".", label=f"eps={eps}")
+    ax[1].set_xscale("log")
+    ax[1].set_xlabel("clipping cap M (10^4 = no clipping)")
+    ax[1].set_ylabel("RMSE of clipped IPS (dev simulations)")
+    ax[1].legend()
+    ax[1].grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(OUT / "sim_rmse.png", dpi=120)
 
 
 if __name__ == "__main__":
