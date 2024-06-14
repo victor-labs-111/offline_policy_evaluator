@@ -1,0 +1,5 @@
+obp==0.5.7
+# seaborn 0.11.2 (what obp pulls in) breaks with matplotlib 3.9: register_cmap was removed,
+# so `import obp` fails. 3.8.4 works
+matplotlib==3.8.4
+pytest==8.2.1
