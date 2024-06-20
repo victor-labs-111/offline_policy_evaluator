@@ -1,5 +1,5 @@
-"""Open Bandit Dataset (full size v1.0, 2020-08-18): loading and the
-evaluation set-up used in run_obd.py. Campaign "men" only (34 items, 3 positions,
+"""Open Bandit Dataset (full size v1.0, 2020-08-18): loading and the two
+evaluation set-ups used in run_obd.py. Campaign "men" only (34 items, 3 positions,
 2019-11-24 .. 2019-11-30, both logging policies running at the same time).
 
 Positions are evaluated separately (position = part of the context, as in obp):
@@ -9,6 +9,9 @@ A  random logs -> estimate BTS          (good overlap, uniform logging p = 1/34)
    target pi(item | day, position) = share of BTS impressions that day at that
    position showing the item (from ~4M BTS rows, so ~known).
    truth = BTS click rate in the BTS logs, same day and position.
+B  BTS logs -> estimate uniform random  (poor overlap)
+   w = (1/34) / logged propensity_score, exact (the score is the live policy's)
+   truth = click rate in the random logs, same day and position.
 
 Note: obp's BernoulliTS(is_zozotown_prior=True) is a fixed policy and does not
 reproduce the logged, time-varying BTS propensities (see README), so it is not
@@ -59,6 +62,21 @@ def setup_a(random, bts, n_items):
     return df
 
 
+def setup_b(bts, n_items):
+    df = bts.copy()
+    df["q"] = 1.0 / n_items
+    df["p"] = df["propensity_score"]
+    return df
+
+
 def on_policy(df):
     """click rate per (day, position) of the policy that logged df"""
     return df.groupby(["day", "position"])["click"].agg(["mean", "size", "sum"]).reset_index()
+
+
+def support_report(bts, n_items):
+    """(day, position, item) cells that BTS never showed. The uniform target puts
+    1/n_items on each of them; that mass is invisible to IPS in set-up B."""
+    seen = bts.groupby(["day", "position"])["item_id"].nunique()
+    missing = n_items - seen
+    return pd.DataFrame({"items_never_shown": missing, "target_mass_without_support": missing / n_items}).reset_index()
