@@ -27,7 +27,11 @@ def test_daily_shares(toy):
 def test_setup_a_weights(toy):
     rnd, bts = toy
     a = setup_a(rnd, bts, 3)
-    assert list(a["q"].round(6)) == [round(2 / 3, 6), 1.0, 1.0]
+    # d1 pos1: BTS showed item 0 in 2 of 3 impressions; d1 pos2: BTS only showed item 2, so the
+    # target never plays item 1 there (weight 0); d2 pos1: only item 2
+    assert list(a["q"].round(6)) == [round(2 / 3, 6), 0.0, 1.0]
+    w = importance_weights(a["q"], a["p"])
+    assert list(w.round(6)) == [2.0, 0.0, 3.0]
 
 
 def test_setup_b_and_support(toy):
