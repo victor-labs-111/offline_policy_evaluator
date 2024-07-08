@@ -1,0 +1,37 @@
+{
+  "campaign": "men",
+  "n_items": 34,
+  "rows_random": 452949,
+  "rows_bts": 4077727,
+  "clicks_random": 2321,
+  "clicks_bts": 27495,
+  "days": [
+    "2019-11-24",
+    "2019-11-25",
+    "2019-11-26",
+    "2019-11-27",
+    "2019-11-28",
+    "2019-11-29",
+    "2019-11-30"
+  ],
+  "dev_days": [
+    "2019-11-24",
+    "2019-11-25",
+    "2019-11-26"
+  ],
+  "eval_days": [
+    "2019-11-27",
+    "2019-11-28",
+    "2019-11-29",
+    "2019-11-30"
+  ],
+  "random_logging_prob_unique": [
+    0.0294117647
+  ],
+  "caps_chosen_on_dev": {
+    "A_random_logs_to_bts": null,
+    "B_bts_logs_to_random": null
+  },
+  "b_target_mass_without_support_max": 0.0,
+  "a_target_zero_prob_rows": 0
+}

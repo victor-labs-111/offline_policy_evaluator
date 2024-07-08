@@ -5,5 +5,4 @@ __pycache__/
 data/open_bandit_dataset
 data/*.zip
 .pytest_cache/
-results/
 .ipynb_checkpoints/
