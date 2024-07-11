@@ -115,9 +115,20 @@ Two directions:
 
 * **A:** IPS is 7.5% low, but its interval contains the real CTR. Naive (the
   random policy's own CTR) is 24% low.
-* **B:** 2.3M logged rows are worth an ESS of only 585. IPS lands within 3.4%
-  of the truth, while **SNIPS is 14% low and its interval misses the truth.**
+* **B:** 2.3M logged rows are worth an ESS of only 585; the top 0.1% of rows
+  carry 20% of the total weight. IPS lands within 3.4% of the truth, while
+  **SNIPS is 14% low and its interval misses the truth.** The mean weight is
+  1.10 instead of ≈1, because a handful of rows with weights in the
+  thousands inflate SNIPS's denominator, and none of those rows has a click.
   Over all 7 days (ESS 1,513), SNIPS is 7% low and IPS 2.5% high.
+
+**Per position the picture is worse.** For A, IPS errors are −23% / +14% / −14%
+at positions 1/2/3, and position 1's interval misses the real CTR. For B,
+position 2 has ESS 111 and SNIPS is 44% low. Two assumptions are likely
+behind this:
+- **BTS changed within each day.** A uses daily shares, which ignores this.
+- **The three positions are one recommendation.** Treating each position as an
+  independent decision ignores interactions between the items shown together.
 
 **Clipping** (`results/obd_clipping_*.csv`, `results/obd_clipping.png`): on the
 development days no cap improved IPS. Ties were broken toward the least
@@ -127,7 +138,9 @@ clipping, so no cap was used on the evaluation days.
 
 * In B, clipped IPS doesn't move until M < 300. The rows with weights in the
   thousands have no clicks, so capping them changes nothing in Σw·r.
-* SNIPS moves a lot with M, because clipping shrinks its denominator.
+* SNIPS moves a lot with M, because clipping shrinks its denominator. From M ≈ 3,000
+  to 300 it sits just above the truth (0.0051-0.0053 vs 0.00506). So SNIPS's
+  apparent bias here comes from exactly those zero-click, extreme-weight rows.
 * At M = 10, IPS drops to 0.0045 (12% low). That's the clipping bias
   showing up.
 
