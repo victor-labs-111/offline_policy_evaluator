@@ -171,12 +171,32 @@ pytest
 3.x and seaborn 0.11.x, but seaborn 0.11.2 calls `matplotlib.cm.register_cmap`,
 which matplotlib 3.9 removed, so `import obp` fails with 3.9.
 
+## Caveats
+
+* One campaign, one week, clicks only. 2,321 random-policy clicks limit A's
+  precision.
+* Positions are treated as independent decisions; the real system shows a
+  3-item slate.
+* The BTS target in A is a daily average of a policy that kept updating.
+* Simulation conclusions depend on the simulator: one reward model, one kind of
+  mismatch between logger and target, 5,000 rounds.
+* Doubly robust estimation was not implemented.
+
 ## Layout
 
 ```
+notes/      derivations.md (IPS expectation, support, SNIPS, clipping bias, ESS)
 opeval/     estimators.py simulate.py obd.py
 run_simulation.py  run_obd.py
 notebooks/  01_obd_look.ipynb
 results/    sim_*.csv/png, obd_*.csv/json/png
 tests/
 ```
+
+## References
+
+* Saito, Aihara, Matsutani, Narita (2020). Open Bandit Dataset and Pipeline: Towards Realistic and Reproducible Off-Policy Evaluation. arXiv:2008.07146.
+* Horvitz & Thompson (1952). A generalization of sampling without replacement from a finite universe. JASA.
+* Swaminathan & Joachims (2015). The self-normalized estimator for counterfactual learning. NeurIPS.
+* Ionides (2008). Truncated importance sampling. JCGS.
+* Kish (1965). Survey Sampling (effective sample size).

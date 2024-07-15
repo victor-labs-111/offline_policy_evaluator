@@ -1,5 +1,12 @@
+# obp 0.5.7 pins exact versions (poetry): torch 1.12, numpy 1.23.5, pandas 1.5.2,
+# scikit-learn 1.1.3, scipy 1.9.3, Pillow 9.1.1, python < 3.11
 obp==0.5.7
-# seaborn 0.11.2 (what obp pulls in) breaks with matplotlib 3.9: register_cmap was removed,
-# so `import obp` fails. 3.8.4 works
+numpy==1.23.5
+pandas==1.5.2
+scipy==1.9.3
+scikit-learn==1.1.3
+torch==1.12.0
+seaborn==0.11.2
+# seaborn 0.11.2 breaks with matplotlib >= 3.9 (register_cmap removed)
 matplotlib==3.8.4
 pytest==8.2.1
