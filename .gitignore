@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
 data/open_bandit_dataset
 data/*.zip
-.pytest_cache/
-.ipynb_checkpoints/
